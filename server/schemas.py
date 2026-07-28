@@ -71,7 +71,7 @@ class ExerciseSchema(Schema):
             raise ValidationError("Exercise name cannot be empty.")
 
     @validates("category")
-    def validate_category(self, value, **kwargs):
+    def validate_category(self, value):
         """Reject categories containing only whitespace."""
         if not value.strip():
             raise ValidationError("Category cannot be empty.")
