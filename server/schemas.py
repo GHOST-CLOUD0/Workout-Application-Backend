@@ -31,7 +31,7 @@ class WorkoutExerciseSchema(Schema):
     exercise = fields.Nested(ExerciseSummarySchema, dump_only=True)
 
     @validates_schema
-    def validate_activity_data(self, data, **kwargs):
+    def validate_activity_data(self, data):
         """Require at least one way to measure the exercise activity."""
         values = (data.get("reps"), data.get("sets"), data.get("duration_seconds"))
         if all(value is None for value in values):
